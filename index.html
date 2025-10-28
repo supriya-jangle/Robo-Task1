@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robo-Task Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="" />
+</head>
+<body>
+    <noscript>This app requires JavaScript enabled.</noscript>
+
+    <!-- Auth Screens -->
+    <div id="auth" class="auth-screen hidden">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="tab active" data-tab="login">Login</button>
+                <button class="tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form" autocomplete="on">
+                <h2>Welcome back</h2>
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required />
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="••••••••" required />
+                </label>
+                <label class="role-switch">
+                    <span>Login as Admin</span>
+                    <input type="checkbox" name="isAdmin" />
+                </label>
+                <button type="submit" class="btn primary full">Login</button>
+            </form>
+
+            <form id="signup-form" class="auth-form hidden" autocomplete="on">
+                <h2>Create your account</h2>
+                <label>Full Name
+                    <input type="text" name="name" placeholder="Alex Doe" required />
+                </label>
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required />
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Create a strong password" minlength="6" required />
+                </label>
+                <label>Role
+                    <select name="role" required>
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn primary full">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Shell -->
+    <div id="app" class="hidden">
+        <header class="navbar">
+            <div class="nav-left">
+                <div class="brand">🤖 Robo-Task</div>
+                <nav class="nav-links">
+                    <a href="#home" data-route>Home</a>
+                    <a href="#features" data-route>Features</a>
+                    <a href="#about" data-route>About</a>
+                    <a href="#tasks" data-route>Tasks</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <span id="role-badge" class="badge">Role</span>
+                <span id="user-name" class="username"></span>
+                <button id="logout" class="btn subtle">Logout</button>
+                <button id="menu-toggle" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Home -->
+            <section id="home" class="route">
+                <div class="hero">
+                    <h1>Robot Live Status</h1>
+                    <p>Monitor battery, state, and active sessions in real-time.</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>Battery Performance</h3>
+                        <canvas id="battery-gauge" width="260" height="160" aria-label="Battery gauge" role="img"></canvas>
+                        <div class="battery-row">
+                            <span>Battery:</span>
+                            <strong id="battery-text">100%</strong>
+                            <button id="drain-battery" class="btn small">Simulate Drain</button>
+                            <button id="charge-battery" class="btn small">Charge</button>
+                        </div>
+                        <div class="muted">Alerts trigger at &lt; 20%.</div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Robot State</h3>
+                        <div class="state-row">
+                            <span>Current:</span>
+                            <strong id="robot-state">Idle</strong>
+                        </div>
+                        <div class="state-row">
+                            <span>Location:</span>
+                            <strong id="robot-location">Lobby</strong>
+                        </div>
+                        <div class="state-row">
+                            <span>Serving:</span>
+                            <strong id="serving-user">None</strong>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="state-row">
+                            <span>Users Online:</span>
+                            <strong id="users-online">0</strong>
+                        </div>
+                        <div class="state-row">
+                            <span>Admin Online:</span>
+                            <strong id="admins-online">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>First-Come Queue</h3>
+                        <form id="enqueue-form" class="inline-form">
+                            <input type="text" id="task-input" placeholder="Enter command/task" required />
+                            <button class="btn" type="submit">Enqueue</button>
+                        </form>
+                        <ol id="queue-list" class="queue"></ol>
+                        <div class="queue-actions">
+                            <button id="start-next" class="btn primary">Start Next</button>
+                            <button id="clear-queue" class="btn subtle">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="route hidden">
+                <div class="section-header">
+                    <h2>Features</h2>
+                    <p>Core capabilities of Robo-Task.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Autonomous Navigation</h3>
+                        <p>Intelligent path planning with obstacle detection and avoidance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Task Scheduling</h3>
+                        <p>FIFO queue ensures fair service order for all users.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Live Telemetry</h3>
+                        <p>Real-time battery, state, and location monitoring.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Role-Based Access</h3>
+                        <p>Admin oversight with user self-service controls.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="route hidden">
+                <div class="section-header">
+                    <h2>About Robo-Task</h2>
+                    <p>Overview and development story.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="card">
+                        <h3>Project</h3>
+                        <p>Robo-Task orchestrates autonomous deliveries across the EXTC department. It learns the environment, plans safe paths, and completes assigned tasks while providing transparent monitoring for admins and users.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Developer</h3>
+                        <p>Built by the Robo-Task team. This frontend is a fully client-side demo and can integrate with hardware through simple webhooks.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>How it Works</h3>
+                    <div class="flow">
+                        <div class="flow-step">Perceive</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Learn</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Plan</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Execute</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Deliver</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="route hidden">
+                <div class="section-header">
+                    <h2>EXTC Map & Assignments</h2>
+                    <p>Assign delivery tasks and visualize robot movement.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Map</h3>
+                        <canvas id="map-canvas" width="720" height="420" aria-label="EXTC department map" role="img"></canvas>
+                        <div class="muted">Blue: path | Red: obstacles | Green: destination</div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Assign Task</h3>
+                        <form id="task-form">
+                            <label>From
+                                <select id="from-room" required></select>
+                            </label>
+                            <label>To
+                                <select id="to-room" required></select>
+                            </label>
+                            <label>Package
+                                <input type="text" id="package-name" placeholder="Files, device, docs" required />
+                            </label>
+                            <button class="btn primary" type="submit">Assign</button>
+                        </form>
+                        <div class="divider"></div>
+                        <div class="stack">
+                            <button id="simulate-obstacle" class="btn danger">Trigger Obstacle</button>
+                            <button id="complete-delivery" class="btn success">Mark Delivered</button>
+                        </div>
+                        <div class="alert muted" id="task-alert"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio for alerts -->
+    <audio id="low-battery-audio">
+        <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." type="audio/mpeg" />
+    </audio>
+    <audio id="obstacle-audio">
+        <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." type="audio/mpeg" />
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
